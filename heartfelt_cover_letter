@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manaswini Sri Lasya Priya</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green-deep: #0d3b2e;
+    --green-mid: #1a5c40;
+    --green-light: #2d8a5e;
+    --green-pale: #7ec8a0;
+    --green-mint: #b8e6cc;
+    --green-whisper: #e8f7ee;
+    --gold: #c9a84c;
+    --cream: #f9f5ed;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--green-deep);
+    font-family: 'Inter', sans-serif;
+    color: var(--cream);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* FLOATING LEAVES */
+  .leaf-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .leaf {
+    position: absolute;
+    opacity: 0;
+    animation: leafFall linear infinite;
+  }
+
+  .leaf svg { width: 100%; height: 100%; }
+
+  @keyframes leafFall {
+    0% { transform: translateY(-60px) rotate(0deg) translateX(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(110vh) rotate(360deg) translateX(60px); opacity: 0; }
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 60%, rgba(45,138,94,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-bg-leaf {
+    position: absolute;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+  .hero-bg-leaf.left { left: -80px; top: 10%; width: 380px; transform: rotate(-30deg); }
+  .hero-bg-leaf.right { right: -80px; bottom: 5%; width: 420px; transform: rotate(150deg); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(126,200,160,0.15);
+    border: 1px solid rgba(126,200,160,0.35);
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green-pale);
+    margin-bottom: 2rem;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .dot-pulse {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--green-pale);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.5; }
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--white);
+    animation: fadeUp 0.9s ease 0.2s both;
+    text-shadow: 0 4px 32px rgba(0,0,0,0.3);
+  }
+
+  .hero-name span {
+    color: var(--green-pale);
+    display: block;
+    font-style: italic;
+  }
+
+  .hero-tagline {
+    margin-top: 1.2rem;
+    font-size: clamp(0.95rem, 2vw, 1.2rem);
+    color: var(--green-mint);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    animation: fadeUp 0.9s ease 0.4s both;
+    max-width: 520px;
+  }
+
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 2rem;
+    animation: fadeUp 0.9s ease 0.6s both;
+  }
+
+  .chip {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: var(--green-mint);
+    font-family: 'Space Mono', monospace;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.5;
+    animation: fadeUp 1s ease 1s both;
+  }
+
+  .scroll-hint span { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .scroll-arrow {
+    width: 20px; height: 20px;
+    border-right: 2px solid var(--green-pale);
+    border-bottom: 2px solid var(--green-pale);
+    transform: rotate(45deg);
+    animation: bounce 1.4s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%,100% { transform: rotate(45deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(6px); }
+  }
+
+  /* SECTIONS */
+  .section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-pale);
+    margin-bottom: 0.6rem;
+    opacity: 0.8;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 2rem;
+  }
+
+  .section-title em {
+    color: var(--green-pale);
+    font-style: italic;
+  }
+
+  /* DIVIDER */
+  .vine-divider {
+    text-align: center;
+    margin: 1rem 0 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .vine-divider svg { width: 180px; opacity: 0.35; }
+
+  /* WHY TUDIP */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 600px) { .why-grid { grid-template-columns: 1fr; } }
+
+  .why-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(126,200,160,0.18);
+    border-radius: 16px;
+    padding: 1.4rem 1.6rem;
+    transition: transform 0.3s, background 0.3s, border-color 0.3s;
+    cursor: default;
+  }
+
+  .why-card:hover {
+    transform: translateY(-4px);
+    background: rgba(45,138,94,0.13);
+    border-color: rgba(126,200,160,0.4);
+  }
+
+  .why-card .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--green-pale);
+    margin-bottom: 0.5rem;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .why-card .old { font-size: 0.9rem; color: rgba(255,255,255,0.4); text-decoration: line-through; margin-bottom: 0.3rem; }
+  .why-card .new { font-size: 1rem; color: var(--white); font-weight: 500; }
+
+  /* SKILLS */
+  .skills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 1.5rem;
+  }
+
+  .skill-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(126,200,160,0.1);
+    border: 1px solid rgba(126,200,160,0.25);
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 0.88rem;
+    color: var(--green-mint);
+    transition: all 0.25s;
+    cursor: default;
+  }
+
+  .skill-pill:hover {
+    background: rgba(126,200,160,0.2);
+    border-color: var(--green-pale);
+    transform: scale(1.04);
+    color: var(--white);
+  }
+
+  .skill-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--green-pale);
+    flex-shrink: 0;
+  }
+
+  /* CODE BLOCK */
+  .code-card {
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(126,200,160,0.2);
+    border-radius: 14px;
+    padding: 2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.88rem;
+    line-height: 2;
+    margin-top: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .code-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green-light), var(--green-pale), var(--green-light));
+    background-size: 200%;
+    animation: shimmer 2.5s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200%; }
+    100% { background-position: 200%; }
+  }
+
+  .code-kw { color: var(--green-pale); }
+  .code-fn { color: #79c0ff; }
+  .code-cm { color: rgba(255,255,255,0.3); font-style: italic; }
+  .code-str { color: #a5d6a7; }
+  .code-indent { padding-left: 2em; }
+
+  /* EVIDENCE */
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 600px) { .evidence-grid { grid-template-columns: 1fr; } }
+
+  .ev-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(126,200,160,0.15);
+    border-radius: 14px;
+    padding: 1.4rem;
+    transition: all 0.3s;
+  }
+
+  .ev-card:hover {
+    background: rgba(45,138,94,0.1);
+    border-color: rgba(126,200,160,0.35);
+    transform: translateY(-3px);
+  }
+
+  .ev-icon {
+    font-size: 1.6rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .ev-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+
+  .ev-card p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+
+  /* COMPATIBILITY TABLE */
+  .compat-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    margin-top: 1.5rem;
+  }
+
+  .compat-table tr td {
+    padding: 12px 18px;
+    background: rgba(255,255,255,0.03);
+    font-size: 0.92rem;
+  }
+
+  .compat-table tr td:first-child {
+    color: var(--green-pale);
+    border-radius: 10px 0 0 10px;
+    border-left: 2px solid rgba(126,200,160,0.3);
+    width: 48%;
+  }
+
+  .compat-table tr td:last-child {
+    border-radius: 0 10px 10px 0;
+    text-align: center;
+    color: #69e08a;
+    font-weight: 600;
+  }
+
+  .match-banner {
+    margin-top: 2rem;
+    background: rgba(45,138,94,0.2);
+    border: 1px solid rgba(126,200,160,0.4);
+    border-radius: 14px;
+    padding: 1.2rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes glowPulse {
+    0%,100% { box-shadow: 0 0 0 rgba(126,200,160,0); }
+    50% { box-shadow: 0 0 24px rgba(126,200,160,0.18); }
+  }
+
+  .match-banner span { font-family: 'Space Mono', monospace; font-size: 1rem; color: var(--green-pale); letter-spacing: 0.05em; }
+  .match-check { font-size: 1.5rem; animation: popIn 0.6s ease 0.3s both; }
+
+  @keyframes popIn {
+    0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+    70% { transform: scale(1.2) rotate(5deg); }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+
+  /* FINAL */
+  .final-section {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 5rem 2rem 6rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .final-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3.5vw, 2rem);
+    color: var(--white);
+    line-height: 1.5;
+    font-style: italic;
+    margin-bottom: 2rem;
+  }
+
+  .final-quote em { color: var(--green-pale); font-style: normal; }
+
+  .final-meta {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.4);
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 0.4rem;
+  }
+
+  .final-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--green-pale);
+    font-weight: 700;
+  }
+
+  .final-leaf {
+    opacity: 0.12;
+    margin: 2rem auto 0;
+    width: 80px;
+    display: block;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* NATURE LINE */
+  .nature-line {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    opacity: 0.3;
+  }
+
+  .nature-line::before, .nature-line::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--green-pale), transparent);
+  }
+
+  .nature-line span { font-size: 1.2rem; }
+
+  /* VERSION BLOCK */
+  .version-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.8rem;
+  }
+
+  @media (max-width: 600px) { .version-grid { grid-template-columns: 1fr; } }
+
+  .ver-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(126,200,160,0.15);
+    border-radius: 12px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+
+  .ver-label {
+    font-size: 10px;
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--green-pale);
+    margin-bottom: 0.5rem;
+  }
+
+  .ver-value {
+    font-size: 0.92rem;
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .ver-value.green { color: #69e08a; }
+  .ver-value.amber { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- FLOATING LEAVES -->
+<div class="leaf-container" id="leafContainer"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-bg-leaf left" viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 280 C20 200 -10 120 10 40 C40 -10 100 10 140 60 C180 110 200 200 160 260 C140 280 110 290 100 280Z" fill="#7ec8a0"/>
+    <path d="M100 280 C100 200 100 120 10 40" stroke="#b8e6cc" stroke-width="2" fill="none"/>
+  </svg>
+  <svg class="hero-bg-leaf right" viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 280 C20 200 -10 120 10 40 C40 -10 100 10 140 60 C180 110 200 200 160 260 C140 280 110 290 100 280Z" fill="#7ec8a0"/>
+  </svg>
+
+  <div class="badge"><div class="dot-pulse"></div> Active Candidate · 2026</div>
+
+  <h1 class="hero-name">
+    Manaswini
+    <span>Sri Lasya Priya</span>
+  </h1>
+
+  <p class="hero-tagline">B.Tech Computer Science · v20.0 · Still under active development</p>
+
+  <div class="hero-chips">
+    <span class="chip">Java</span>
+    <span class="chip">Python</span>
+    <span class="chip">JavaScript</span>
+    <span class="chip">AI / ML</span>
+    <span class="chip">Web Dev</span>
+    <span class="chip">Problem Solving</span>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- STATUS -->
+<div class="nature-line"><span>🌿</span></div>
+
+<section class="section reveal">
+  <div class="section-label">// candidate_info.json</div>
+  <h2 class="section-title">System <em>Status</em></h2>
+
+  <div class="version-grid">
+    <div class="ver-item">
+      <div class="ver-label">Current Version</div>
+      <div class="ver-value amber">v20.0</div>
+    </div>
+    <div class="ver-item">
+      <div class="ver-label">Compilation</div>
+      <div class="ver-value green">✓ Successful</div>
+    </div>
+    <div class="ver-item">
+      <div class="ver-label">Status</div>
+      <div class="ver-value" style="color: var(--green-pale);">Active Development</div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem; background:rgba(255,255,255,0.03); border-radius:12px; border:1px solid rgba(126,200,160,0.14); padding:1.4rem;">
+    <div style="font-size:11px; font-family:'Space Mono',monospace; text-transform:uppercase; letter-spacing:0.15em; color:var(--green-pale); margin-bottom:1rem;">⚠ Known Issues</div>
+    <ul style="list-style:none; display:flex; flex-direction:column; gap:0.7rem;">
+      <li style="font-size:0.9rem; color:rgba(255,255,255,0.7); padding-left:1.2rem; position:relative;"><span style="position:absolute;left:0;color:var(--gold);">›</span> Gets excited about new technologies.</li>
+      <li style="font-size:0.9rem; color:rgba(255,255,255,0.7); padding-left:1.2rem; position:relative;"><span style="position:absolute;left:0;color:var(--gold);">›</span> Sometimes spends extra hours solving a problem just to understand <em style="color:var(--green-pale);">WHY</em> it works.</li>
+      <li style="font-size:0.9rem; color:rgba(255,255,255,0.7); padding-left:1.2rem; position:relative;"><span style="position:absolute;left:0;color:var(--gold);">›</span> Believes "one more try" can solve anything.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="nature-line"><span>🌱</span></div>
+
+<!-- WHY TUDIP -->
+<section class="section reveal">
+  <div class="section-label">// why_tudip.observe()</div>
+  <h2 class="section-title">Why <em>Tudip?</em></h2>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="label">Most Companies</div>
+      <div class="old">Advertise jobs</div>
+      <div class="new">Tudip advertises growth.</div>
+    </div>
+    <div class="why-card">
+      <div class="label">Most Companies</div>
+      <div class="old">Talk about employees</div>
+      <div class="new">Tudip builds technocrats.</div>
+    </div>
+    <div class="why-card">
+      <div class="label">Most Companies</div>
+      <div class="old">Want experience</div>
+      <div class="new">Tudip wants eagerness to learn.</div>
+    </div>
+    <div class="why-card" style="background:rgba(45,138,94,0.1); border-color:rgba(126,200,160,0.35);">
+      <div class="label">As a Fresher</div>
+      <div class="new" style="color:var(--green-pale);">That's exactly the environment I've been searching for.</div>
+    </div>
+  </div>
+</section>
+
+<div class="nature-line"><span>🍃</span></div>
+
+<!-- SKILLS -->
+<section class="section reveal">
+  <div class="section-label">// skills.load()</div>
+  <h2 class="section-title">Technical <em>Skills</em></h2>
+
+  <div style="margin-bottom:1.2rem; font-size:0.85rem; font-family:'Space Mono',monospace; color:var(--green-pale);">// Languages</div>
+  <div class="skills-wrap">
+    <div class="skill-pill"><div class="skill-dot"></div> Java</div>
+        <div class="skill-pill"><div class="skill-dot"></div> C++</div>
+
+    <div class="skill-pill"><div class="skill-dot"></div> Python</div>
+    <div class="skill-pill"><div class="skill-dot"></div> JavaScript</div>
+  </div>
+
+  <div style="margin:1.8rem 0 1rem; font-size:0.85rem; font-family:'Space Mono',monospace; color:var(--green-pale);">// Areas of Interest</div>
+  <div class="skills-wrap">
+    <div class="skill-pill"><div class="skill-dot" style="background:#79c0ff;"></div> Artificial Intelligence</div>
+    <div class="skill-pill"><div class="skill-dot" style="background:#79c0ff;"></div> Machine Learning</div>
+    <div class="skill-pill"><div class="skill-dot" style="background:#c9a84c;"></div> Web Development</div>
+    <div class="skill-pill"><div class="skill-dot" style="background:#c9a84c;"></div> Problem Solving</div>
+  </div>
+
+  <div style="margin-top:2rem;">
+    <div style="margin-bottom:1rem; font-size:0.85rem; font-family:'Space Mono',monospace; color:var(--green-pale);">// development_strategy.js</div>
+    <div class="code-card">
+<span class="code-kw">if</span> (problem_exists) {<br>
+<span class="code-indent"><span class="code-fn">learn</span>();    <span class="code-cm">// absorb fast</span></span><br>
+<span class="code-indent"><span class="code-fn">experiment</span>(); <span class="code-cm">// break things intentionally</span></span><br>
+<span class="code-indent"><span class="code-fn">improve</span>();   <span class="code-cm">// iterate relentlessly</span></span><br>
+<span class="code-indent"><span class="code-fn">solve</span>();    <span class="code-cm">// deliver the result</span></span><br>
+}<br><br>
+<span class="code-cm">// This has been my strategy for years.</span>
+    </div>
+  </div>
+</section>
+
+<div class="nature-line"><span>🌿</span></div>
+
+<!-- EVIDENCE -->
+<section class="section reveal">
+  <div class="section-label">// evidence.compile()</div>
+  <h2 class="section-title">What I've <em>Built</em></h2>
+
+  <div class="evidence-grid">
+    <div class="ev-card">
+      <div class="ev-icon">🌐</div>
+      <h3>Event Management App</h3>
+      <p>A full web application managing event flows, built from scratch.</p>
+    </div>
+    <div class="ev-card">
+      <div class="ev-icon">🤖</div>
+      <h3>ML Data Analysis Project</h3>
+      <p>Machine learning–based analysis with real datasets and insights.</p>
+    </div>
+    <div class="ev-card">
+  <div class="ev-icon">🥗</div>
+  <h3>FoodLens</h3>
+  <p>A smart web platform that scans food ingredient labels and provides personalized health insights based on users' allergy and dietary profiles.</p>
+</div>
+<div class="ev-card">
+  <div class="ev-icon">🏥</div>
+  <h3>HCP Campaign Prediction</h3>
+  <p>An AI-powered healthcare analytics platform that predicts doctor availability and visualizes physician data through interactive maps, graphs, and regional insights.</p>
+</div>
+    <div class="ev-card">
+      <div class="ev-icon">🏆</div>
+      <h3>Science & Innovation Lead</h3>
+      <p>Led a team in a competitive science and innovation challenge.</p>
+    </div>
+    <div class="ev-card">
+      <div class="ev-icon">📚</div>
+      <h3>Beyond Curriculum</h3>
+      <p>Continuously learning technologies that go well beyond coursework.</p>
+    </div>
+  </div>
+</section>
+
+<div class="nature-line"><span>🌱</span></div>
+
+<!-- COMPATIBILITY -->
+<section class="section reveal">
+  <div class="section-label">// compatibility_test.run()</div>
+  <h2 class="section-title">The <em>Match</em></h2>
+
+  <table class="compat-table">
+    <tbody>
+      <tr><td>Integrity</td><td>✓</td></tr>
+      <tr><td>Innovation</td><td>✓</td></tr>
+      <tr><td>Curiosity</td><td>✓</td></tr>
+      <tr><td>Learning Mindset</td><td>✓</td></tr>
+      <tr><td>Adaptability</td><td>✓</td></tr>
+      <tr><td>Ready to Grow</td><td>✓</td></tr>
+    </tbody>
+  </table>
+
+  <div class="match-banner">
+    <div class="match-check">✅</div>
+    <span>MATCH FOUND — All values aligned</span>
+  </div>
+</section>
+
+<div class="nature-line"><span>🍃</span></div>
+
+<!-- FINAL -->
+<section class="final-section reveal">
+  <p class="final-quote">
+    "I don't expect Tudip to hire me because I'm a fresher.<br>
+    I hope Tudip considers me because I have the mindset to become the engineer your company <em>invests in creating.</em>"
+  </p>
+  <p class="final-meta">Thank you for reading this. If selected, I promise to arrive with</p>
+  <p style="font-size:0.9rem; color:var(--green-mint); font-style:italic; margin-bottom:1.8rem;">curiosity, commitment, and probably too many questions. (That's how learning starts.)</p>
+  <div class="final-meta">Regards,</div>
+  <div class="final-name">Manaswini Sri Lasya Priya</div>
+
+  <svg class="final-leaf" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M40 115 C8 80 -4 48 4 16 C16 -4 40 4 56 24 C72 44 80 80 64 104 C56 115 44 120 40 115Z" fill="#7ec8a0"/>
+    <path d="M40 115 C40 80 40 48 4 16" stroke="#b8e6cc" stroke-width="1.5" fill="none"/>
+  </svg>
+</section>
+
+<script>
+  // FLOATING LEAVES
+  const container = document.getElementById('leafContainer');
+  const colors = ['#7ec8a0','#b8e6cc','#2d8a5e','#1a5c40','#a5d6a7'];
+
+  function createLeaf() {
+    const el = document.createElement('div');
+    el.className = 'leaf';
+    const size = 14 + Math.random() * 28;
+    const x = Math.random() * 100;
+    const duration = 9 + Math.random() * 12;
+    const delay = Math.random() * 12;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const rotate = Math.random() * 360;
+
+    el.style.cssText = `
+      left: ${x}%;
+      width: ${size}px;
+      height: ${size * 1.5}px;
+      animation-duration: ${duration}s;
+      animation-delay: ${delay}s;
+    `;
+
+    el.innerHTML = `<svg viewBox="0 0 40 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 57 C4 40 -2 24 2 8 C8 -2 20 2 28 12 C36 22 40 40 32 52 C28 57 22 60 20 57Z" fill="${color}"/>
+      <path d="M20 57 C20 40 20 24 2 8" stroke="${color}" stroke-width="0.8" fill="none" opacity="0.5"/>
+    </svg>`;
+
+    container.appendChild(el);
+    setTimeout(() => { if (el.parentNode) el.remove(); }, (duration + delay + 1) * 1000);
+  }
+
+  for (let i = 0; i < 18; i++) createLeaf();
+  setInterval(createLeaf, 1100);
+
+  // REVEAL ON SCROLL
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => obs.observe(r));
+</script>
+</body>
+</html>
